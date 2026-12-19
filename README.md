@@ -1,5 +1,3 @@
-<img width="669" height="462" alt="image" src="https://github.com/user-attachments/assets/ba66cbeb-adae-4269-88e9-6ebc642b5317" /><img width="670" height="632" alt="image" src="https://github.com/user-attachments/assets/6b72e845-f251-4036-8921-68024d3be4cf" /># Deadlift Form Classifier
-
 MediaPipe BlazePose 3D 키포인트로 데드리프트 자세 오류 4가지를 분류하는 프로젝트
 중앙대학교 인공지능과머신러닝 기말 프로젝트 · 이주형 (20231186)
 
