@@ -1,0 +1,215 @@
+{
+  "train/correct/correct_me_diag_03": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.1668793394377357,
+      "cw": 0.7243716782122327,
+      "ccw": 0.1979632152799974,
+      "180": 0.18931914826757032
+    },
+    "leg_angle": -0.6225577192877837,
+    "detected": 912,
+    "frames": 914
+  },
+  "train/correct/correct_me_front_01": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.0,
+      "cw": 0.72941051109841,
+      "ccw": 0.1370798983292556,
+      "180": 0.0
+    },
+    "leg_angle": 1.7763013905604734,
+    "detected": 1266,
+    "frames": 1266
+  },
+  "train/correct/correct_me_side_02": {
+    "rotation": "cw",
+    "scores": {
+      "manual": 1.0
+    },
+    "leg_angle": 7.060995099432826,
+    "detected": 1170,
+    "frames": 1170
+  },
+  "train/elbows_bent/elbows_bent_me_diag_03": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.07670946079387998,
+      "cw": 0.7300465675070881,
+      "ccw": 0.1670359861955308,
+      "180": 0.21995422655814573
+    },
+    "leg_angle": 0.4936875014311459,
+    "detected": 889,
+    "frames": 891
+  },
+  "train/elbows_bent/elbows_bent_me_diag_val_02": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.17029562592506411,
+      "cw": 0.701333883692298,
+      "ccw": 0.11876195420821506,
+      "180": 0.23317660580863034
+    },
+    "leg_angle": -0.2171877162200539,
+    "detected": 804,
+    "frames": 804
+  },
+  "train/elbows_bent/elbows_bent_me_front_01": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.08468526368143788,
+      "cw": 0.5971402392575617,
+      "ccw": 0.19405632387650637,
+      "180": 0.02586070199807485
+    },
+    "leg_angle": 1.1195828440869056,
+    "detected": 696,
+    "frames": 696
+  },
+  "train/elbows_bent/elbows_bent_me_side_02": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.282069214995493,
+      "cw": 0.4193382613491594,
+      "ccw": 0.10850169581540843,
+      "180": 0.1653614458546304
+    },
+    "leg_angle": 5.648287107045706,
+    "detected": 837,
+    "frames": 841
+  },
+  "train/elbows_bent/elbows_bent_me_side_val1": {
+    "rotation": "none",
+    "scores": {
+      "none": 0.6307853746538361,
+      "cw": 0.26636922179410855,
+      "ccw": 0.0840271515150865,
+      "180": 0.0
+    },
+    "leg_angle": -5.330742170713975,
+    "detected": 766,
+    "frames": 766
+  },
+  "train/hyperext/hyperext_me_diag_03": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.12122464336847004,
+      "cw": 0.6029748169607237,
+      "ccw": 0.16503138970910455,
+      "180": 0.13146333902943552
+    },
+    "leg_angle": 0.8282318769014475,
+    "detected": 1241,
+    "frames": 1241
+  },
+  "train/hyperext/hyperext_me_front_01": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.06658938998977343,
+      "cw": 0.6401008705763768,
+      "ccw": 0.13070849776268006,
+      "180": 0.020575454086065294
+    },
+    "leg_angle": 1.417613695596965,
+    "detected": 599,
+    "frames": 599
+  },
+  "train/hyperext/hyperext_me_side_02": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.18029646928373136,
+      "cw": 0.43855059016169157,
+      "ccw": 0.13698756113125565,
+      "180": 0.26306498442825516
+    },
+    "leg_angle": 4.7419957214691255,
+    "detected": 1224,
+    "frames": 1224
+  },
+  "train/rounded_back/rounded_back_me_diag_03": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.18523612455056426,
+      "cw": 0.6289187860920241,
+      "ccw": 0.2493366227207477,
+      "180": 0.14529735294350407
+    },
+    "leg_angle": 0.7599813046705906,
+    "detected": 1166,
+    "frames": 1195
+  },
+  "train/rounded_back/rounded_back_me_front_01": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.0633568675543198,
+      "cw": 0.643761716211182,
+      "ccw": 0.10911698937579467,
+      "180": 0.020418890474135414
+    },
+    "leg_angle": 1.3882147580120414,
+    "detected": 1148,
+    "frames": 1148
+  },
+  "train/rounded_back/rounded_back_me_side_02": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.24628526338359763,
+      "cw": 0.5426022188182463,
+      "ccw": 0.13006032297485753,
+      "180": 0.04729987576342466
+    },
+    "leg_angle": 4.573843051348067,
+    "detected": 934,
+    "frames": 936
+  },
+  "test/correct/correct_me_side_test_01": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.18488215890369916,
+      "cw": 0.7782822046102138,
+      "ccw": 0.0,
+      "180": 0.27526862376876043
+    },
+    "leg_angle": -7.178185484406691,
+    "detected": 1069,
+    "frames": 1069
+  },
+  "test/elbows_bent/elbows_bent_me_diag_test_01": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.0,
+      "cw": 0.8010398302227261,
+      "ccw": 0.02249582459529241,
+      "180": 0.2573080295075973
+    },
+    "leg_angle": -0.3891845853667751,
+    "detected": 1022,
+    "frames": 1022
+  },
+  "test/hyperext/hyperext_me_diag_test_01": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.12465159123142559,
+      "cw": 0.7962500785167018,
+      "ccw": 0.1334053661674261,
+      "180": 0.2720316799978415
+    },
+    "leg_angle": 1.1279688063527538,
+    "detected": 1420,
+    "frames": 1420
+  },
+  "test/rounded_back/rounded_back_me_side_test_01": {
+    "rotation": "cw",
+    "scores": {
+      "none": 0.20543538765949113,
+      "cw": 0.6953082336929807,
+      "ccw": 0.13469527968973444,
+      "180": 0.29576525020233374
+    },
+    "leg_angle": -4.467110226559807,
+    "detected": 1092,
+    "frames": 1092
+  }
+}

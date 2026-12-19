@@ -1,0 +1,68 @@
+{
+  "summary": {
+    "accuracy": 0.75,
+    "macro_f1": 0.6666666666666666
+  },
+  "per_class": [
+    {
+      "class": "correct",
+      "n": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "class": "elbows_bent",
+      "n": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "class": "hyperext",
+      "n": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "class": "rounded_back",
+      "n": 1,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666
+    }
+  ],
+  "confusion": [
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "labels": [
+    "correct",
+    "elbows_bent",
+    "hyperext",
+    "rounded_back"
+  ]
+}

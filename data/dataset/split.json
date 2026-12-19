@@ -1,0 +1,60 @@
+{
+  "normalize": false,
+  "input": "data/raw_keypoints",
+  "classes": {
+    "correct": {
+      "train": [
+        "correct_me_diag_03.npz",
+        "correct_me_front_01.npz",
+        "correct_me_side_02.npz",
+        "Chris_Bumstead_306_kg_deadlift_new_pr_2021_#shorts.npz",
+        "Front_View_2nd_Deadlift.npz",
+        "Eddie_Hall_-_deadlift_465_kg.npz",
+        "Barbell_Deadlift_Front_View.npz",
+        "Deadlifting_405KG_@_160lb_body_weight_😱‼️_#pr_#deadlift.npz",
+        "Akim_Williams_dead_lift_training.npz"
+      ],
+      "val": [
+        "Deadlift_front_view._26_10_13.npz",
+        "Deadlift_front_view.npz"
+      ]
+    },
+    "elbows_bent": {
+      "train": [
+        "elbows_bent_me_diag_03.npz",
+        "elbows_bent_me_front_01.npz",
+        "elbows_bent_me_side_02.npz"
+      ],
+      "val": [
+        "elbows_bent_me_diag_val_02.npz",
+        "elbows_bent_me_side_val1.npz"
+      ]
+    },
+    "hyperext": {
+      "train": [
+        "hyperext_me_diag_03.npz",
+        "hyperext_me_front_01.npz",
+        "hyperext_me_side_02.npz",
+        "deadlift_hyperextension_ai_ml_dataset.npz",
+        "Hyperextended_Deadlifts..npz"
+      ],
+      "val": [
+        "Deadlift-_hyperextension_lockout.npz"
+      ]
+    },
+    "rounded_back": {
+      "train": [
+        "rounded_back_me_diag_03.npz",
+        "rounded_back_me_front_01.npz",
+        "rounded_back_me_side_02.npz",
+        "Rounded_back_deadlifting.npz",
+        "The_worst_deadlift_form_ever_recorded..npz",
+        "250kg_Round_Back_Deadlift_(CRINGE_INCOMING)_#shorts.npz",
+        "노벨트_라운드백_데드리프트_190.npz"
+      ],
+      "val": [
+        "2025_라운드백_데드리프트_PR.npz"
+      ]
+    }
+  }
+}

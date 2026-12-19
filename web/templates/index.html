@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데드리프트 자세 평가</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #ffffff; --text: #1d2330; --muted: #6b7480; --line: #e3e6ea;
+    --accent: #006cb8; --ok: #2f9e6e; --warn: #e08a1e; --bad: #d64545;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 16px 60px; }
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+  h1 { font-size: 24px; margin: 0; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .kicker { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0 0 12px; }
+  button { font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 13px; cursor: pointer; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* 업로드 */
+  #upload { margin-bottom: 16px; }
+  #drop { display: block; border: 2px dashed #c3c9d1; border-radius: 12px; padding: 38px 16px; text-align: center; cursor: pointer; transition: .15s; background: #fff; }
+  #drop.over, #drop:hover { border-color: var(--accent); background: #f0f7fd; }
+  #drop b { color: var(--accent); font-size: 17px; }
+  #drop small { display: block; color: var(--muted); margin-top: 6px; }
+
+  /* 진행 */
+  #progress { display: none; }
+  .steps { display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .step { display: flex; align-items: center; gap: 6px; }
+  .step .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--line); font-size: 12px; color: var(--text); }
+  .step.active { color: var(--text); font-weight: 600; } .step.active .n { background: var(--accent); color: #fff; }
+  .step.done .n { background: var(--ok); color: #fff; }
+  .step + .step::before { content: "→"; color: #c3c9d1; margin-right: 2px; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 12px; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  #msg { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  #msg.error { color: var(--bad); }
+
+  /* 결과 */
+  #result { display: none; }
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; }
+  .verdict { border-left: 6px solid var(--c); padding-left: 18px; }
+  .verdict .label { font-size: 34px; font-weight: 800; color: var(--c); line-height: 1.15; }
+  .verdict .en { font-size: 15px; color: var(--muted); font-weight: 600; margin-left: 6px; }
+  .verdict .desc { font-size: 15px; line-height: 1.6; margin: 10px 0 12px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .chip { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--bg); color: var(--text); }
+  .chip.ok { background: #e6f4ee; color: #1f7a52; } .chip.bad { background: #fbe9e9; color: #b23535; }
+  .cues h3 { font-size: 14px; margin: 0 0 6px; }
+  .cues ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.75; }
+
+  .tiles { display: grid; gap: 10px; }
+  .tile { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; }
+  .tile.rel { border-color: var(--accent); background: #f5f9fd; }
+  .tile .name { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .tile .val { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .tile .rule { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; }
+  .badge.ok { background: var(--ok); } .badge.warn { background: var(--warn); } .badge.bad { background: var(--bad); } .badge.info { background: #8a8f98; }
+
+  .grid2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+  .player { position: relative; background: #000; border-radius: 10px; overflow: hidden; height: 400px; }
+  .player video { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; object-fit: contain; }
+  .overlay { position: absolute; left: 12px; top: 12px; padding: 7px 11px; border-radius: 8px; background: rgba(0,0,0,.66); color: #fff; font-size: 13px; }
+  .overlay b { font-size: 17px; display: block; }
+  .player.wrong::after { content: ""; position: absolute; inset: 0; border: 5px solid var(--bad); border-radius: 10px; pointer-events: none; }
+  .tools { display: flex; gap: 8px; margin-top: 10px; align-items: center; font-size: 12px; color: var(--muted); }
+
+  .now .label { font-size: 22px; font-weight: 800; margin: 2px 0 2px; }
+  .now .meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .prow { display: grid; grid-template-columns: 96px 1fr 40px; align-items: center; gap: 8px; font-size: 13px; margin: 8px 0; }
+  .prow .track { height: 12px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .prow .fill { height: 100%; border-radius: 4px; transition: width .15s; }
+  .prow .v { text-align: right; font-variant-numeric: tabular-nums; }
+  .now hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+
+  /* 흐름 그래프 */
+  .timeline { position: relative; display: flex; height: 16px; border-radius: 4px; overflow: hidden; cursor: pointer; margin: 0 44px 6px 44px; }
+  .timeline div { flex: 1; }
+  #pchart { width: 100%; height: 230px; display: block; cursor: pointer; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; background: var(--c); }
+  .legend .line::before { height: 3px; vertical-align: 3px; border-radius: 0; }
+
+  details { font-size: 13px; color: var(--muted); }
+  details summary { cursor: pointer; font-weight: 600; color: var(--text); }
+  details .body { margin-top: 10px; line-height: 1.7; }
+
+  @media (max-width: 860px) {
+    .hero, .grid2 { grid-template-columns: 1fr; }
+    .player { height: 340px; }
+    .timeline { margin: 0 0 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>데드리프트 자세 평가</h1>
+      <div class="sub">영상을 올리면 자세를 4가지({{ names | join(", ") }}) 중 하나로 판정하고, 관절 각도와 함께 고칠 점을 알려줘요.</div>
+    </div>
+    <button id="again" hidden>다른 영상 평가</button>
+  </header>
+
+  <!-- 1. 업로드 -->
+  <div id="upload">
+    <label id="drop">
+      <b>데드리프트 영상을 끌어다 놓거나 클릭해서 선택</b>
+      <small>mp4 · mov · m4v · avi · 전신이 보이는 측면 또는 대각선 영상</small>
+      <input type="file" id="file" accept="video/*" hidden>
+    </label>
+  </div>
+
+  <!-- 2. 진행 -->
+  <div class="card" id="progress">
+    <div class="steps">
+      <span class="step" id="s-upload"><span class="n">1</span>업로드</span>
+      <span class="step" id="s-extract"><span class="n">2</span>관절 추출</span>
+      <span class="step" id="s-predict"><span class="n">3</span>자세 판정</span>
+      <span class="step" id="s-done"><span class="n">4</span>완료</span>
+    </div>
+    <div class="bar"><div id="pbar"></div></div>
+    <div id="msg"></div>
+  </div>
+
+  <!-- 3. 결과 -->
+  <div id="result">
+    <div class="card">
+      <div class="hero">
+        <div>
+          <div class="kicker">자세 판정</div>
+          <div class="verdict" id="verdict"></div>
+        </div>
+        <div>
+          <div class="kicker">관절 각도로 잰 수치 <span style="font-weight:400">(참고)</span></div>
+          <div class="tiles" id="tiles"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="kicker">영상 다시 보기</div>
+        <div class="player" id="player">
+          <video id="video" controls playsinline></video>
+          <div class="overlay" id="overlay">재생하면 구간별 판정 표시</div>
+        </div>
+        <div class="tools">
+          <button id="rotate">↻ 화면 90° 회전</button>
+          <span>세로로 찍은 영상이 누워 보이면 눌러 주세요 (판정과는 무관)</span>
+        </div>
+      </div>
+      <div class="card now">
+        <div class="kicker">지금 보고 있는 구간</div>
+        <div class="label" id="nlabel">-</div>
+        <div class="meta" id="nmeta">영상을 재생하거나 아래 그래프를 클릭하세요</div>
+        <div id="wprobs"></div>
+        <hr>
+        <div class="kicker">영상 전체 판정 확률</div>
+        <div id="vprobs"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">동작 흐름 — 구간별 판정과 관절 각도 (클릭하면 그 순간으로 이동)</div>
+      <div class="timeline" id="timeline"></div>
+      <canvas id="pchart"></canvas>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>판정 방법과 수치 기준</summary>
+        <div class="body">
+          · <b>자세 판정</b>: MediaPipe로 프레임마다 관절 33개의 3D 좌표를 뽑고, 30프레임(약 1초)씩 15프레임 간격으로 잘라 LSTM이 구간마다 판정해요. 영상 판정은 모든 구간 확률의 평균이에요.<br>
+          · <b>관절 수치</b>는 관절끼리의 각도로 계산한 참고값이라 카메라 방향·영상 회전과 무관해요. 기준값은 이 프로젝트 영상 34개의 분포를 보고 정한 경험값이에요.<br>
+          · 락아웃 몸통 기울기는 정상 영상에서도 −11°까지 나와 단독으로 판정하지 않아요. 등이 말린 정도는 BlazePose에 척추 중간 점이 없어 직접 잴 수 없어서 모델 판정만 사용해요.<br>
+          · <span id="stats"></span>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script>
+const COLORS = { correct: "#2f9e6e", elbows_bent: "#e08a1e", hyperext: "#7a5af5", rounded_back: "#d64545" };
+const KO = { correct: "정상 자세", elbows_bent: "팔꿈치 굽힘", hyperext: "과신전", rounded_back: "등 말림" };
+const COACH = {
+  correct: { d: "몸통이 중립을 유지하고, 팔을 편 채 다리로 밀어 올린 것으로 판정됐어요.",
+    h: "지금 자세를 유지하려면",
+    cues: ["바를 정강이 · 허벅지에 붙인 채 끝까지 올리기", "락아웃에서 엉덩이를 조이고 몸통이 다리와 일직선이 되면 멈추기", "무게를 올려도 지금의 등 모양 유지하기"] },
+  rounded_back: { d: "들어 올리는 동안 등·허리가 둥글게 말린 것으로 판정됐어요. 허리 디스크에 부담이 커지는 자세예요.",
+    h: "고치는 법",
+    cues: ["당기기 전에 가슴을 펴고 겨드랑이를 조여 광배근에 힘 주기", "바를 정강이에 붙이고 엉덩이 높이를 다시 맞추기", "중립 척추를 유지할 수 있는 무게로 낮추기"] },
+  elbows_bent: { d: "팔꿈치를 굽힌 채 팔로 당긴 것으로 판정됐어요. 이두근 부상 위험이 있고 다리 힘을 덜 쓰게 돼요.",
+    h: "고치는 법",
+    cues: ["팔은 바를 거는 갈고리처럼 끝까지 편 채로 두기", "당기기 전에 바를 살짝 당겨 '슬랙'을 먼저 없애기", "바를 당긴다기보다 바닥을 다리로 민다는 느낌으로"] },
+  hyperext: { d: "다 일어선 뒤 상체를 뒤로 과하게 젖힌 것으로 판정됐어요. 허리 뒤쪽(요추)에 압박이 커져요.",
+    h: "고치는 법",
+    cues: ["락아웃은 엉덩이를 조여 골반을 앞으로 미는 것으로 끝내기", "몸통이 다리와 일직선이 되면 멈추고 어깨를 뒤로 젖히지 않기", "복부에 힘을 주어 갈비뼈가 들리지 않게 하기"] },
+};
+const STATE = { ok: "좋음", warn: "주의", bad: "확인 필요", info: "참고" };
+const $ = id => document.getElementById(id);
+let R = null, rot = 0;
+const col = i => COLORS[R.names[i]] || "#8a8f98";
+const ko = i => KO[R.names[i]] || R.names[i];
+
+// ---------------- 업로드 · 진행
+const drop = $("drop"), fileInput = $("file");
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over");
+  if (e.dataTransfer.files[0]) start(e.dataTransfer.files[0]); });
+fileInput.addEventListener("change", () => fileInput.files[0] && start(fileInput.files[0]));
+$("again").addEventListener("click", () => {
+  $("result").style.display = "none"; $("progress").style.display = "none";
+  $("upload").style.display = "block"; $("again").hidden = true; fileInput.value = ""; $("video").pause();
+});
+
+function setStep(stage) {
+  const order = ["upload", "extract", "predict", "done"], i = order.indexOf(stage);
+  order.forEach((s, k) => {
+    const el = $("s-" + s);
+    el.classList.toggle("done", k < i || stage === "done");
+    el.classList.toggle("active", k === i && stage !== "done");
+  });
+}
+function setMsg(t, err = false) { $("msg").textContent = t; $("msg").classList.toggle("error", err); }
+
+async function start(file) {
+  $("result").style.display = "none"; $("upload").style.display = "none";
+  $("progress").style.display = "block"; $("again").hidden = true;
+  setStep("upload"); $("pbar").style.width = "0"; setMsg(`업로드 중: ${file.name}`);
+  const fd = new FormData(); fd.append("video", file);
+  const res = await fetch("/upload", { method: "POST", body: fd });
+  const data = await res.json();
+  if (!res.ok) { $("upload").style.display = "block"; return setMsg(data.error, true); }
+  poll(data.job, file.name);
+}
+
+async function poll(job, name) {
+  const s = await (await fetch("/status/" + job)).json();
+  if (s.stage === "error") { setStep("upload"); $("upload").style.display = "block"; return setMsg("오류: " + s.message, true); }
+  setStep(s.stage);
+  $("pbar").style.width = (s.stage === "extract" ? s.percent : s.stage === "upload" ? 0 : 100) + "%";
+  setMsg(s.message);
+  if (s.stage === "done") { setMsg(`완료 · ${name}`); return show(job, s.result); }
+  setTimeout(() => poll(job, name), 400);
+}
+
+// ---------------- 결과
+function bars(el, probs, hi) {
+  el.innerHTML = R.names.map((n, i) => `
+    <div class="prow"><span>${KO[n] || n}</span>
+      <div class="track"><div class="fill" style="width:${probs[i] * 100}%;background:${col(i)};opacity:${i === hi ? 1 : .4}"></div></div>
+      <span class="v">${probs[i].toFixed(2)}</span></div>`).join("");
+}
+
+function show(job, r) {
+  R = r;
+  $("result").style.display = "block"; $("again").hidden = false;
+  setTimeout(() => { $("progress").style.display = "none"; }, 800);
+  const v = $("video"); v.src = "/video/" + job; rot = 0; applyRotate();
+
+  // 판정
+  const name = r.names[r.pred], c = COACH[name] || { d: "", h: "", cues: [] };
+  const vd = $("verdict");
+  vd.style.setProperty("--c", col(r.pred));
+  let chips = `<span class="chip">확신도 ${r.mean[r.pred].toFixed(2)}</span>`;
+  if (r.posture) chips += `<span class="chip">반복 ${r.posture.reps}회 (추정)</span>`;
+  if (r.true !== null) {
+    const ok = r.true === r.pred;
+    chips += `<span class="chip ${ok ? "ok" : "bad"}">파일 이름의 정답 ${ko(r.true)} · ${ok ? "맞음" : "틀림"}</span>`;
+  }
+  vd.innerHTML = `<div class="label">${ko(r.pred)}<span class="en">${name}</span></div>
+    <div class="desc">${c.d}</div><div class="chips">${chips}</div>
+    <div class="cues"><h3>${c.h}</h3><ol>${c.cues.map(x => `<li>${x}</li>`).join("")}</ol></div>`;
+
+  // 수치 타일
+  if (r.posture) {
+    $("tiles").innerHTML = r.posture.metrics.map(m => `
+      <div class="tile ${m.related === name ? "rel" : ""}">
+        <div><div class="name">${m.name}${m.related === name ? " · 판정과 관련" : ""}</div>
+          <div class="val">${m.key === "lockout" && m.value > 0 ? "+" : ""}${m.value}${m.unit}</div></div>
+        <span class="badge ${m.state}">${STATE[m.state]}${m.note ? " · " + m.note : ""}</span>
+        <div class="rule">${m.rule}</div>
+      </div>`).join("") + `
+      <div class="tile"><div><div class="name">등 말림 정도</div><div class="val" style="font-size:16px">직접 측정 불가</div></div>
+        <span class="badge info">모델 판정 사용</span>
+        <div class="rule">BlazePose 33관절에 척추 중간 점이 없음</div></div>`;
+  }
+
+  bars($("vprobs"), r.mean, r.pred);
+  bars($("wprobs"), r.names.map(() => 0), -1);
+
+  // 타임라인 · 범례
+  const tl = $("timeline"); tl.innerHTML = "";
+  r.windows.forEach((w, k) => {
+    const d = document.createElement("div");
+    d.style.background = col(w.pred);
+    d.title = `구간 ${k + 1}: ${ko(w.pred)} (${Math.max(...w.probs).toFixed(2)})`;
+    tl.appendChild(d);
+  });
+  $("legend").innerHTML = r.names.map((n, i) =>
+    `<span style="--c:${col(i)}">${KO[n]} ${r.windows.filter(w => w.pred === i).length}구간</span>`).join("") +
+    `<span class="line" style="--c:#3b82c4">팔꿈치 각도 (왼쪽 축 · 점선 150°)</span>
+     <span class="line" style="--c:#1d2330">몸통 기울기 (오른쪽 축 · 점선 0° = 다리와 일직선, − = 뒤로 젖힘)</span>
+     <span style="--c:rgba(0,108,184,.18)">락아웃 순간</span>`;
+
+  let stat = `전체 ${r.frames}프레임 중 사람 검출 ${r.detected}프레임 · ${r.fps.toFixed(0)}fps · 구간 ${r.windows.length}개`;
+  if (r.true !== null) {
+    const hit = r.windows.filter(w => w.pred === r.true).length;
+    stat += ` · 정답과 같은 구간 ${hit}/${r.windows.length}`;
+  }
+  $("stats").textContent = stat;
+  drawChart();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ---------------- 재생과 연동
+function currentWindow(frame) {           // 지금까지 끝난 마지막 구간 (p4_demo와 같은 방식)
+  let cur = -1;
+  R.windows.forEach((w, k) => { if (w.end <= frame) cur = k; });
+  return cur;
+}
+$("video").addEventListener("timeupdate", () => {
+  if (!R) return;
+  const frame = $("video").currentTime * R.fps, k = currentWindow(frame), ov = $("overlay"), pl = $("player");
+  drawChart(frame);
+  if (k < 0) { ov.textContent = "30프레임 모으는 중..."; pl.classList.remove("wrong"); return; }
+  const w = R.windows[k], wrong = R.true !== null && w.pred !== R.true;
+  ov.innerHTML = `구간 ${k + 1}/${R.windows.length}<b style="color:${col(w.pred)}">${ko(w.pred)}</b>${Math.max(...w.probs).toFixed(2)}${wrong ? ' · <span style="color:#ff8a8a">틀림</span>' : ''}`;
+  pl.classList.toggle("wrong", wrong);
+  $("nlabel").textContent = ko(w.pred); $("nlabel").style.color = col(w.pred);
+  $("nmeta").textContent = `구간 ${k + 1}/${R.windows.length} · 확신도 ${Math.max(...w.probs).toFixed(2)}`;
+  bars($("wprobs"), w.probs, w.pred);
+});
+function seekX(e, el, padL, padR) {
+  const b = el.getBoundingClientRect(), f = (e.clientX - b.left - padL) / (b.width - padL - padR);
+  $("video").currentTime = Math.max(0, Math.min(1, f)) * R.frames / R.fps;
+}
+$("timeline").addEventListener("click", e => R && seekX(e, e.currentTarget, 0, 0));
+$("pchart").addEventListener("click", e => R && seekX(e, e.currentTarget, 44, 44));
+
+// ---------------- 그래프
+function drawChart(cur) {
+  if (!R || !R.posture) return;
+  const S = R.posture.series, cv = $("pchart"), dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext("2d"); g.scale(dpr, dpr); g.clearRect(0, 0, W, H);
+  const L = 44, Rm = 44, T = 6, B = 20, pw = W - L - Rm, ph = H - T - B;
+  const x = f => L + pw * f / Math.max(R.frames - 1, 1);
+  const yE = v => T + ph * (1 - (v - 60) / 120);              // 팔꿈치 60~180°
+  const yL = v => T + ph * (1 - (v + 40) / 160);              // 기울기 −40~+120°
+  g.fillStyle = "rgba(0,108,184,.10)";
+  S.frame.forEach((f, i) => { if (S.lockout[i]) g.fillRect(x(f) - 1, T, 3, ph); });
+  g.strokeStyle = "#e3e6ea"; g.lineWidth = 1; g.strokeRect(L, T, pw, ph);
+  g.font = "11px 'Malgun Gothic', sans-serif"; g.fillStyle = "#3b82c4";
+  [60, 90, 120, 150, 180].forEach(v => g.fillText(v + "°", 8, yE(v) + 4));
+  g.fillStyle = "#1d2330";
+  [-40, 0, 40, 80, 120].forEach(v => g.fillText((v > 0 ? "+" : "") + v + "°", W - Rm + 6, yL(v) + 4));
+  g.setLineDash([5, 4]); g.lineWidth = 1;
+  g.strokeStyle = "#3b82c4"; g.beginPath(); g.moveTo(L, yE(150)); g.lineTo(L + pw, yE(150)); g.stroke();
+  g.strokeStyle = "#1d2330"; g.beginPath(); g.moveTo(L, yL(0)); g.lineTo(L + pw, yL(0)); g.stroke();
+  g.setLineDash([]);
+  const line = (vals, y, c, lo, hi) => {
+    g.strokeStyle = c; g.lineWidth = 1.8; g.beginPath();
+    vals.forEach((v, i) => { const px = x(S.frame[i]), py = y(Math.max(lo, Math.min(hi, v))); i ? g.lineTo(px, py) : g.moveTo(px, py); });
+    g.stroke();
+  };
+  line(S.elbow, yE, "#3b82c4", 60, 180);
+  line(S.lean, yL, "#1d2330", -40, 120);
+  if (cur !== undefined) {
+    g.strokeStyle = "#d64545"; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(x(cur), T); g.lineTo(x(cur), T + ph); g.stroke();
+  }
+}
+window.addEventListener("resize", () => { drawChart(); applyRotate(); });
+
+// ---------------- 화면 회전 (판정과 무관)
+function applyRotate() {
+  const v = $("video"), p = $("player"), side = rot % 180 !== 0;
+  v.style.width = side ? p.clientHeight + "px" : "100%";
+  v.style.height = side ? p.clientWidth + "px" : "100%";
+  v.style.transform = `translate(-50%, -50%) rotate(${rot}deg)`;
+}
+$("rotate").addEventListener("click", () => { rot = (rot + 90) % 360; applyRotate(); });
+</script>
+</body>
+</html>

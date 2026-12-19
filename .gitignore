@@ -1,0 +1,14 @@
+# 영상은 올리지 않음 (저작권 · 개인정보)
+*.mp4
+*.mov
+*.m4v
+*.avi
+data/my_videos/
+data/raw_videos/
+demo/
+web/uploads/
+
+# 다시 만들 수 있는 파일
+data/dataset/*.npy
+__pycache__/
+*.pyc

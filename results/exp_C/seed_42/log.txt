@@ -1,0 +1,98 @@
+
+$ python p3_train_lstm.py --seed 42
+Device: cpu | Seed: 42 | Augment: OFF
+Classes: 4
+Parameters: 42,500
+Epoch 01/30 | Train Loss: 1.2129 | Train Acc: 0.431 | Val Loss: 0.8974 | Val Acc: 0.529
+Epoch 02/30 | Train Loss: 1.0197 | Train Acc: 0.523 | Val Loss: 0.8813 | Val Acc: 0.645
+Epoch 03/30 | Train Loss: 0.9531 | Train Acc: 0.562 | Val Loss: 0.8939 | Val Acc: 0.637
+Epoch 04/30 | Train Loss: 0.9646 | Train Acc: 0.546 | Val Loss: 1.3319 | Val Acc: 0.499
+Epoch 05/30 | Train Loss: 0.9090 | Train Acc: 0.583 | Val Loss: 0.9278 | Val Acc: 0.676
+Epoch 06/30 | Train Loss: 0.8799 | Train Acc: 0.590 | Val Loss: 1.1791 | Val Acc: 0.557
+Epoch 07/30 | Train Loss: 0.9313 | Train Acc: 0.574 | Val Loss: 1.0596 | Val Acc: 0.648
+Epoch 08/30 | Train Loss: 0.8822 | Train Acc: 0.610 | Val Loss: 1.2071 | Val Acc: 0.629
+Epoch 09/30 | Train Loss: 0.9635 | Train Acc: 0.569 | Val Loss: 1.1067 | Val Acc: 0.560
+Epoch 10/30 | Train Loss: 0.9166 | Train Acc: 0.590 | Val Loss: 0.9803 | Val Acc: 0.657
+Epoch 11/30 | Train Loss: 0.8132 | Train Acc: 0.630 | Val Loss: 0.9444 | Val Acc: 0.704
+Epoch 12/30 | Train Loss: 0.8800 | Train Acc: 0.591 | Val Loss: 1.1412 | Val Acc: 0.665
+Epoch 13/30 | Train Loss: 0.8344 | Train Acc: 0.636 | Val Loss: 1.0580 | Val Acc: 0.687
+Epoch 14/30 | Train Loss: 0.7667 | Train Acc: 0.660 | Val Loss: 1.0697 | Val Acc: 0.693
+Epoch 15/30 | Train Loss: 0.7792 | Train Acc: 0.671 | Val Loss: 1.2123 | Val Acc: 0.659
+Epoch 16/30 | Train Loss: 0.7358 | Train Acc: 0.695 | Val Loss: 1.2451 | Val Acc: 0.629
+Epoch 17/30 | Train Loss: 0.7670 | Train Acc: 0.692 | Val Loss: 1.1865 | Val Acc: 0.673
+Epoch 18/30 | Train Loss: 0.7251 | Train Acc: 0.676 | Val Loss: 1.1520 | Val Acc: 0.706
+Epoch 19/30 | Train Loss: 0.7076 | Train Acc: 0.704 | Val Loss: 1.1464 | Val Acc: 0.679
+Epoch 20/30 | Train Loss: 0.6828 | Train Acc: 0.719 | Val Loss: 1.0921 | Val Acc: 0.704
+Epoch 21/30 | Train Loss: 0.6792 | Train Acc: 0.716 | Val Loss: 1.2100 | Val Acc: 0.681
+Epoch 22/30 | Train Loss: 0.6615 | Train Acc: 0.722 | Val Loss: 1.2698 | Val Acc: 0.690
+Epoch 23/30 | Train Loss: 0.6175 | Train Acc: 0.747 | Val Loss: 1.2754 | Val Acc: 0.701
+Epoch 24/30 | Train Loss: 0.6614 | Train Acc: 0.740 | Val Loss: 1.2567 | Val Acc: 0.693
+Epoch 25/30 | Train Loss: 0.6385 | Train Acc: 0.732 | Val Loss: 1.3452 | Val Acc: 0.659
+Epoch 26/30 | Train Loss: 0.5975 | Train Acc: 0.749 | Val Loss: 1.3844 | Val Acc: 0.654
+Epoch 27/30 | Train Loss: 0.6265 | Train Acc: 0.731 | Val Loss: 1.3521 | Val Acc: 0.648
+Epoch 28/30 | Train Loss: 0.5841 | Train Acc: 0.749 | Val Loss: 1.3942 | Val Acc: 0.693
+Epoch 29/30 | Train Loss: 0.5970 | Train Acc: 0.759 | Val Loss: 1.2987 | Val Acc: 0.695
+Epoch 30/30 | Train Loss: 0.6142 | Train Acc: 0.749 | Val Loss: 1.2061 | Val Acc: 0.706
+
+Training completed.
+Best validation accuracy: 0.706
+
+$ python p3_evaluate.py --model lstm --test-dir data/test_keypoints
+Model: lstm | 각도 표준화: OFF | 테스트: data/test_keypoints
+
+===== [lstm] Validation (30-frame windows) =====
+혼동 행렬 (행 = 정답, 열 = 예측)
+                   correct  elbows_ben    hyperext  rounded_ba
+correct                133           0           0           2
+elbows_bent              1          24          42          35
+hyperext                 0           0          45           1
+rounded_back             8           0          17          53
+
+class              n  precision   recall      F1
+correct          135      0.937    0.985   0.960
+elbows_bent      102      1.000    0.235   0.381
+hyperext          46      0.433    0.978   0.600
+rounded_back      78      0.582    0.679   0.627
+
+Accuracy 0.706 | Macro F1 0.642
+그림 저장 → results\confusion_lstm_val.png
+
+===== [lstm] Test (30-frame windows) =====
+혼동 행렬 (행 = 정답, 열 = 예측)
+                   correct  elbows_ben    hyperext  rounded_ba
+correct                  0           0          25          45
+elbows_bent             18          29           2          18
+hyperext                23           2          40          28
+rounded_back             0           0          23          48
+
+class              n  precision   recall      F1
+correct           70      0.000    0.000   0.000
+elbows_bent       67      0.935    0.433   0.592
+hyperext          93      0.444    0.430   0.437
+rounded_back      71      0.345    0.676   0.457
+
+Accuracy 0.389 | Macro F1 0.372
+그림 저장 → results\confusion_lstm_test_window.png
+
+===== [lstm] Test (per video) =====
+혼동 행렬 (행 = 정답, 열 = 예측)
+                   correct  elbows_ben    hyperext  rounded_ba
+correct                  0           0           0           1
+elbows_bent              0           1           0           0
+hyperext                 0           0           1           0
+rounded_back             0           0           0           1
+
+class              n  precision   recall      F1
+correct            1      0.000    0.000   0.000
+elbows_bent        1      1.000    1.000   1.000
+hyperext           1      1.000    1.000   1.000
+rounded_back       1      0.500    1.000   0.667
+
+Accuracy 0.750 | Macro F1 0.667
+그림 저장 → results\confusion_lstm_test_video.png
+
+영상별 예측
+❌ correct        → rounded_back   (0.62)  correct_me_side_test_01.npz
+✅ elbows_bent    → elbows_bent    (0.33)  elbows_bent_me_diag_test_01.npz
+✅ hyperext       → hyperext       (0.39)  hyperext_me_diag_test_01.npz
+✅ rounded_back   → rounded_back   (0.61)  rounded_back_me_side_test_01.npz

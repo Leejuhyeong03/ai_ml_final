@@ -1,0 +1,11 @@
+torch==2.8.0
+mediapipe==0.10.21
+numpy<2
+pandas==2.3.3
+opencv-python
+matplotlib
+tqdm
+flask
+viser==1.1.1
+pytubefix==11.2.1
+# Python 3.9
