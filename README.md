@@ -1,4 +1,4 @@
-# Deadlift Form Classifier
+<img width="669" height="462" alt="image" src="https://github.com/user-attachments/assets/ba66cbeb-adae-4269-88e9-6ebc642b5317" /><img width="670" height="632" alt="image" src="https://github.com/user-attachments/assets/6b72e845-f251-4036-8921-68024d3be4cf" /># Deadlift Form Classifier
 
 MediaPipe BlazePose 3D 키포인트로 데드리프트 자세 오류 4가지를 분류하는 프로젝트
 중앙대학교 인공지능과머신러닝 기말 프로젝트 · 이주형 (20231186)
@@ -94,21 +94,21 @@ python scripts/run_experiments.py
 results/exp_C/seed_42/best_lstm.pth   최종 모델 (실험 3 LSTM, seed 42)
 checkpoints/best_mlp.pth              베이스라인 MLP (교수님 p4_predict.py용)
 scripts/
-  p1_create_raw_keypoints.py (교수님 원본) 유튜브 영상 → 키포인트
+  p1_create_raw_keypoints.py (원본) 유튜브 영상 → 키포인트
   p1_extract_my_videos.py   직접 촬영 영상 → 키포인트
   p1_extract_my_videos_v2.py 직접 촬영 영상을 바로 세워 다시 추출 (실험 5·6)
   check_rotation.py         다시 추출할 때 고른 회전 방향 확인 (data/rotation_log.json)
-  p2_create_dataset.py      (교수님 원본) 무작위 영상 분할
+  p2_create_dataset.py      (원본) 무작위 영상 분할
   p2_create_dataset_v2.py   분할 규칙 고정 (+ --normalize)
-  p3_train_mlp.py           (교수님 원본, 클래스 수 한 줄만 수정)
+  p3_train_mlp.py           (원본, 클래스 수 한 줄만 수정)
   p3_train_mlp_seed.py      원본 MLP를 시드만 바꿔 실행
   p3_train_lstm.py          LSTM (+ --augment, --augment-facing)
   p3_evaluate.py            혼동 행렬 · F1 · 영상 단위 정확도
   run_experiments.py        실험 1~6 × 시드 3개
-  p4_predict.py             (교수님 원본) 영상 예측 · Unity CSV · viser
+  p4_predict.py             (원본) 영상 예측 · Unity CSV · viser
   p4_predict_lstm.py        최종 LSTM으로 p4_predict 실행
   p4_demo.py                데모 영상 생성
 web/app.py, web/templates/  업로드 자세 평가 페이지
 web/posture.py              관절 각도 참고 수치 (팔꿈치 각도, 락아웃 몸통 기울기, 반복 횟수)
-utils/                      (교수님 제공) viser 시각화
+utils/                      (원본) viser 시각화
 ```
